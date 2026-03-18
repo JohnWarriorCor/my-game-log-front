@@ -1,1 +1,276 @@
-/* You can add global styles to this file, and also import other style files */
+/* Ionic Core */
+@import "@ionic/angular/css/core.css";
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Variables */
+:root {
+  --bg-primary: #0a0a1a;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --accent-primary: #7c3aed;
+  --accent-secondary: #06b6d4;
+  --accent-tertiary: #f43f5e;
+  --accent-primary-light: #a78bfa;
+  --accent-gradient: linear-gradient(135deg, #7c3aed, #06b6d4);
+  
+  --glass-bg: rgba(255, 255, 255, 0.06);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --glass-blur: 20px;
+
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-fast: 150ms ease;
+
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+
+  --text-muted: #64748b;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --bg-card: rgba(255, 255, 255, 0.05);
+  --bg-card-hover: rgba(255, 255, 255, 0.08);
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  margin: 0;
+  height: 100vh;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+/* Utils */
+.glass-card-static {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  padding: var(--space-lg);
+}
+
+.gradient-text {
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.btn-primary {
+  background: var(--accent-gradient);
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 8px 24px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+ion-content {
+  --background: var(--bg-primary);
+  --color: var(--text-primary);
+}
+
+/* Common Layout */
+.page-container {
+  padding: var(--space-lg);
+  max-width: 1200px;
+  margin: 0 auto;
+  min-height: 100%;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-md);
+  
+  h2 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  .see-all {
+    color: var(--accent-primary-light);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+}
+
+.games-scroll {
+  display: flex;
+  gap: var(--space-md);
+  overflow-x: auto;
+  padding: 4px 0 var(--space-lg);
+  -webkit-overflow-scrolling: touch;
+  
+  &::-webkit-scrollbar { display: none; }
+}
+
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+
+  @media (min-width: 600px) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+/* Glassmorphism Classes */
+.glass-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  transition: all var(--transition-base);
+}
+
+/* Global Navigation & Toolbars */
+ion-tab-bar {
+  --background: rgba(10, 10, 26, 0.85);
+  --border-color: var(--glass-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid var(--glass-border);
+  height: 70px;
+  padding-top: 10px;
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+}
+
+ion-tab-button {
+  --color: var(--text-muted);
+  --color-selected: var(--accent-primary-light);
+  transition: all 0.3s ease;
+  
+  &.tab-selected {
+    ion-icon {
+      transform: translateY(-2px);
+      filter: drop-shadow(0 0 8px var(--accent-primary));
+    }
+  }
+}
+
+ion-toolbar {
+  --background: rgba(10, 10, 26, 0.8);
+  --color: var(--text-primary);
+  --border-color: var(--glass-border);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  
+  ion-title {
+    font-weight: 700;
+  }
+}
+
+/* Segment (Tabs) Improvements */
+ion-segment {
+  --background: rgba(255, 255, 255, 0.05);
+  background: var(--background);
+  border-radius: var(--radius-lg);
+  padding: 8px;
+  margin: var(--space-sm) var(--space-lg);
+  width: auto;
+  border: 1px solid var(--glass-border);
+  display: flex;
+  overflow-x: auto;
+  
+  &::-webkit-scrollbar { display: none; }
+}
+
+ion-segment-button {
+  --indicator-color: var(--accent-primary);
+  --color: var(--text-muted);
+  --color-checked: white;
+  --font-weight: 700;
+  --padding-top: 14px;
+  --padding-bottom: 14px;
+  --padding-start: 20px;
+  --padding-end: 20px;
+  min-height: 56px;
+  text-transform: none;
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+  min-width: fit-content;
+  margin: 0 8px;
+  border-radius: var(--radius-md);
+  transition: all var(--transition-base);
+  
+  &::part(indicator-background) {
+    border-radius: var(--radius-md);
+    box-shadow: 0 6px 25px rgba(124, 58, 237, 0.6);
+    background: var(--indicator-color);
+  }
+}
+
+/* Better Searchbar Contrast */
+ion-searchbar {
+  --background: rgba(255, 255, 255, 0.08);
+  --box-shadow: none;
+  --border-radius: var(--radius-lg);
+  --placeholder-color: var(--text-muted);
+  --icon-color: var(--accent-primary-light);
+  --color: white;
+  padding: var(--space-sm) var(--space-lg) var(--space-md);
+  
+  .searchbar-input-container {
+    border: 1px solid var(--glass-border);
+    transition: all var(--transition-base);
+  }
+  
+  &.searchbar-has-focus .searchbar-input-container {
+    border-color: var(--accent-primary-light);
+    background: rgba(255, 255, 255, 0.12);
+  }
+}
+
+/* Vibrant Chips */
+ion-chip {
+  --background: rgba(255, 255, 255, 0.12);
+  --color: white;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: all var(--transition-base);
+  
+  &:hover {
+    --background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-1px);
+  }
+
+  &.active {
+    --background: var(--accent-primary);
+    --color: white;
+    box-shadow: 0 4px 15px rgba(124, 58, 237, 0.4);
+    border-color: var(--accent-primary-light);
+  }
+}
