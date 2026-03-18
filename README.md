@@ -1,6 +1,6 @@
 # 🎮 My Game Log - Tu Biblioteca de Juegos Personal
 
-![My Game Log Banner](src/assets/img/banner)
+![My Game Log Banner](src/assets/img/banner.png)
 
 [![Angular](https://img.shields.io/badge/Angular-15.2-DD0031?style=for-the-badge&logo=angular)](https://angular.io/)
 [![Ionic](https://img.shields.io/badge/Ionic-6.7-3880FF?style=for-the-badge&logo=ionic)](https://ionicframework.com/)
@@ -42,18 +42,21 @@
 ### Pasos a seguir
 
 1. **Clonar el repositorio:**
+
    ```bash
    git clone https://github.com/tu-usuario/my-game-log-front.git
    cd my-game-log-front
    ```
 
 2. **Instalar dependencias:**
+
    ```bash
    npm install
    ```
 
 3. **Configuración de variables de entorno:**
    Crea los archivos `environment.ts` y `environment.prod.ts` en `src/environments/` con tus credenciales de Firebase y RAWG:
+
    ```typescript
    export const environment = {
      production: false,
@@ -63,7 +66,7 @@
        projectId: "TU_PROJECT_ID",
        // ...resto de config
      },
-     rawgKey: "TU_RAWG_API_KEY"
+     rawgKey: "TU_RAWG_API_KEY",
    };
    ```
 
@@ -77,8 +80,8 @@
 
 ## 📱 Capturas de Pantalla
 
-| Pantalla de Inicio | Detalle de Juego | Biblioteca |
-|:---:|:---:|:---:|
+|                      Pantalla de Inicio                      |                      Detalle de Juego                      |                          Biblioteca                          |
+| :----------------------------------------------------------: | :--------------------------------------------------------: | :----------------------------------------------------------: |
 | ![Splash](https://via.placeholder.com/300x600?text=Explorer) | ![Detail](https://via.placeholder.com/300x600?text=Detail) | ![Library](https://via.placeholder.com/300x600?text=Library) |
 
 ---
