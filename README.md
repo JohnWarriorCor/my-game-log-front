@@ -1,6 +1,6 @@
 # 🎮 My Game Log - Tu Biblioteca de Juegos Personal
 
-![My Game Log Banner](https://raw.githubusercontent.com/username/repo/main/src/assets/banner.png) *(Nota: Aquí puedes poner una captura o el banner generado)*
+![My Game Log Banner](src/assets/img/banner)
 
 [![Angular](https://img.shields.io/badge/Angular-15.2-DD0031?style=for-the-badge&logo=angular)](https://angular.io/)
 [![Ionic](https://img.shields.io/badge/Ionic-6.7-3880FF?style=for-the-badge&logo=ionic)](https://ionicframework.com/)
